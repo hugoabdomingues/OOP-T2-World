@@ -35,8 +35,46 @@ public class T2time {
         this(h*3600 + m*60 + s);
     }
 
+    /**
+     * Novo construtor que recebe uma string e decompõe em int's
+     * @param tempoString String a ser split
+     * @return tempo total em segundos
+     */
+    public T2time (String tempoString) {
+        String[] partida = tempoString.split(":");
+
+        try {
+            int hora = Integer.parseInt(partida[0]);
+            int minutos = Integer.parseInt(partida[1]);
+            int segundos = Integer.parseInt(partida[2]);
+
+            int totalSegundos = (hora * 3600) + (minutos * 60) + segundos;
+                if (totalSegundos >= T2DAYSECONDS || totalSegundos < 0) {
+                    throw new IllegalArgumentException("tempo inserido fora do intervalo do «relógio» do planeta");
+                }
+                this.seconds = totalSegundos;
+        } catch (NumberFormatException castError) {
+            throw new IllegalArgumentException ("tempo inserido inválido");
+        }
+
+
+    }
+
+    /**
+     * boolean para verificar se o tempo inserido é válido ou não
+     * @param bString String com formato 00:00:00
+     * @return true se for um tempo válido e false se não for um tempo válido.
+     */
     public static boolean isTime(String bString) {
 
+        if (bString == null) {
+            return false;
+        }
+        String[] stringPartida = bString.split(":");
+        if (stringPartida.length == 3) {
+            return true;
+        }
+        return false;
     }
 
     /**
